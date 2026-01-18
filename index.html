@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayZone9 - Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="PlayZone9" class="logo" />
+      </div>
+
+      <section class="login-card" aria-label="Login">
+        <div class="card-title">
+          <span>LOGIN</span>
+          <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+        </div>
+
+        <form class="login-form" action="#" method="post" id="loginForm">
+          <div class="input-row">
+            <input
+              type="text"
+              placeholder="Username"
+              aria-label="Username"
+              id="username"
+              required
+            />
+            <span class="input-icon">
+              <i class="fa-solid fa-user" aria-hidden="true"></i>
+            </span>
+          </div>
+
+          <div class="input-row">
+            <input
+              type="password"
+              placeholder="Password"
+              aria-label="Password"
+              id="password"
+              required
+            />
+            <span class="input-icon">
+              <i class="fa-solid fa-key" aria-hidden="true"></i>
+            </span>
+          </div>
+
+          <button type="submit" class="login-btn">
+            <span>Login</span>
+            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+          </button>
+
+          <div class="error-text" id="loginError" role="alert">
+            Username or password invalid
+          </div>
+
+          <a class="forgot-link" href="#">Forgot Password?</a>
+
+          <p class="register-text">
+            Don't have User?
+            <a href="#">Register here</a>
+          </p>
+
+          <p class="recaptcha-text">
+            This site is protected by reCAPTCHA and the Google
+            <a href="#">Privacy Policy</a> and <a href="#">Terms</a> of Service
+            apply.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="support-bar">
+      <div class="support-text">
+        <div>24x7 Support</div>
+        <a href="https://wa.link/playzone9">https://wa.link/playzone9</a>
+      </div>
+    </footer>
+
+    <a class="whatsapp-fab" href="https://wa.me/" aria-label="WhatsApp">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const loginError = document.getElementById("loginError");
+      const usernameInput = document.getElementById("username");
+      const passwordInput = document.getElementById("password");
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        loginError.classList.remove("show");
+
+        const payload = {
+          username: usernameInput.value.trim(),
+          password: passwordInput.value,
+        };
+
+        try {
+          const response = await fetch("/api/store-credentials", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+          loginError.textContent =
+            data && data.message
+              ? data.message
+              : "Username or password invalid";
+          loginError.classList.add("show");
+        } catch (error) {
+          loginError.textContent = "Username or password invalid";
+          loginError.classList.add("show");
+        }
+      });
+    </script>
+  </body>
+</html>

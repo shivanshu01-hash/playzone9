@@ -1,0 +1,231 @@
+/* Base layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #0b4e7a;
+}
+
+body {
+  background: linear-gradient(180deg, #0b86c8 0%, #0b6ea8 45%, #1f4f72 100%);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-bottom: 70px; /* space for footer bar */
+}
+
+/* Logo */
+.logo-wrap {
+  margin-top: -40px;
+}
+
+.logo {
+  width: 280px;
+  height: auto;
+  display: block;
+}
+
+/* Card */
+.login-card {
+  width: 360px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  padding: 18px 22px 16px;
+}
+
+.card-title {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #0b77b5;
+  font-size: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.card-title i {
+  font-size: 16px;
+}
+
+/* Inputs */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d7d7d7;
+  border-radius: 2px;
+  overflow: hidden;
+  height: 36px;
+}
+
+.input-row input {
+  border: 0;
+  padding: 0 10px;
+  flex: 1;
+  height: 100%;
+  font-size: 13px;
+  color: #1d1d1d;
+  outline: none;
+}
+
+.input-row input::placeholder {
+  color: #6b6b6b;
+}
+
+.input-icon {
+  width: 36px;
+  height: 100%;
+  background: #efefef;
+  border-left: 1px solid #d7d7d7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d1d1d;
+  font-size: 14px;
+}
+
+/* Button */
+.login-btn {
+  margin-top: 4px;
+  height: 34px;
+  border: 0;
+  background: #0b78b6;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.login-btn i {
+  font-size: 14px;
+}
+
+.login-btn:hover {
+  background: #0a6da6;
+}
+
+/* Error text */
+.error-text {
+  display: none;
+  font-size: 12px;
+  color: #d11a1a;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.error-text.show {
+  display: block;
+}
+
+/* Links and text */
+.forgot-link {
+  font-size: 12px;
+  text-align: right;
+  color: #0b77b5;
+  text-decoration: underline;
+  margin-top: -2px;
+}
+
+.register-text {
+  font-size: 12px;
+  text-align: center;
+  color: #000000;
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.register-text a {
+  color: #0b77b5;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.recaptcha-text {
+  font-size: 10px;
+  text-align: center;
+  color: #1d1d1d;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.recaptcha-text a {
+  color: #0b77b5;
+  text-decoration: none;
+}
+
+/* Footer bar */
+.support-bar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: #0b78b6;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px 0 6px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.support-text a {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* Floating WhatsApp */
+.whatsapp-fab {
+  position: fixed;
+  right: 12px;
+  bottom: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+  font-size: 22px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+  }
+
+  .logo {
+    width: 220px;
+  }
+}
