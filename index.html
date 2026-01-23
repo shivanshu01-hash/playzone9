@@ -4,88 +4,117 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PlayZone9 - Login</title>
-    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'condensed': ['"Roboto Condensed"', 'sans-serif'],
+            },
+            colors: {
+              'primary-blue': '#0c86c7',
+              'primary-blue-dark': '#0a6da6',
+              'gradient-start': '#0088CC',
+              'gradient-end': '#2C3E50',
+            }
+          }
+        }
+      }
+    </script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
   </head>
-  <body>
-    <main class="page">
-      <div class="logo-wrap">
-        <img src="logo.png" alt="PlayZone9" class="logo" />
-      </div>
+  <body class="box-border m-0 font-condensed text-[#0b4e7a] bg-gradient-to-b from-[#0088CC] to-[#2C3E50]">
+    <main class="login-page login-wrapper h-screen w-full flex flex-col justify-center items-center pb-[50px]">
+      <section class="login-box w-[350px] max-w-[90%] text-center m-0" aria-label="Login">
+        <img src="logo.png" alt="PlayZone9" class="max-h-[140px] max-w-full h-auto block mx-auto" />
 
-      <section class="login-card" aria-label="Login">
-        <div class="card-title">
-          <span>LOGIN</span>
-          <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
-        </div>
+        <div class="login-form p-5 rounded-[4px] bg-white shadow-[0_0_5px_#fff] mt-0">
+          <h4 class="login-title text-center font-bold tracking-[1px] text-[#0088CC] text-[22px] mb-[10px] flex items-center justify-center gap-1 uppercase">
+            <span>LOGIN</span>
+            <i class="fas fa-hand-point-down text-[24px] text-[#0088CC]"></i>
+          </h4>
 
-        <form class="login-form" action="#" method="post" id="loginForm">
-          <div class="input-row">
+          <form class="flex flex-col gap-[15px] mt-[10px]" action="#" method="post" id="loginForm">
+          <div class="flex items-center border border-[#c5c5c5]  overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
             <input
               type="text"
               placeholder="Username"
               aria-label="Username"
               id="username"
+              class="form-control border-0 flex-1 h-full text-[15px] text-[#333333] outline-none bg-white p-[5px] placeholder:text-[#9a9a9a] placeholder:font-normal"
               required
             />
-            <span class="input-icon">
+            <span class="input-group-text w-[45px] h-full bg-[#E9ECEF] border-l-0 flex items-center justify-center text-black text-[17px] m-0 ml-[-1px] py-[6px] px-3">
               <i class="fa-solid fa-user" aria-hidden="true"></i>
             </span>
           </div>
 
-          <div class="input-row">
+          <div class="flex items-center border border-[#c5c5c5] overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
             <input
               type="password"
               placeholder="Password"
               aria-label="Password"
               id="password"
+              class="form-control border-0 flex-1 h-full text-[15px] text-[#333333] outline-none bg-white p-[5px] placeholder:text-[#9a9a9a] placeholder:font-normal"
               required
             />
-            <span class="input-icon">
+            <span class="input-group-text w-[45px] h-full bg-[#E9ECEF] border-l-0 flex items-center justify-center text-black text-[17px] m-0 ml-[-1px] py-[6px] px-3">
               <i class="fa-solid fa-key" aria-hidden="true"></i>
             </span>
           </div>
 
-          <button type="submit" class="login-btn">
-            <span>Login</span>
-            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+          <button type="submit" class="btn btn-primary btn-block mt-[10px] mb-0 h-[45px] w-full sm:w-auto sm:min-w-[214px] border-0 rounded-none bg-[#0088CC] text-white text-[16px] font-condensed font-semibold flex items-center justify-between py-[1px] px-1 cursor-pointer transition-all duration-500 capitalize shadow-[0_2px_4px_rgba(0,0,0,0.1)] hover:bg-[#0a6da6]">
+            <span class="flex-1 text-center">Login</span>
+            <i class="fas fa-sign-in-alt float-end mt-1 text-[18px] ml-auto" aria-hidden="true"></i>
           </button>
 
-          <div class="error-text" id="loginError" role="alert">
+          <div class="hidden text-[12px] text-[#d11a1a] text-center mt-[2px]" id="loginError" role="alert">
             Username or password invalid
           </div>
 
-          <a class="forgot-link" href="#">Forgot Password?</a>
+          <div class="form-group text-end sm:text-right forgot-font mt-[-16px] mb-0 p-0 text-underline">
+            <a class="text-[16px] text-[#0D6EFD] font-condensed underline transition-colors duration-200 hover:text-[#0c5bb8] hover:underline" href="#">Forgot Password?</a>
+          </div>
 
-          <p class="register-text">
+          <p class="text-[16px] text-center text-black mt-[2px] font-semibold">
             Don't have User?
-            <a href="#">Register here</a>
+            <a class="text-[#0d6efd] no-underline font-bold transition-colors duration-200 hover:text-[#0a6da6] hover:underline" href="https://www.playzone9.games/register">Register here</a>
           </p>
 
-          <p class="recaptcha-text">
+          <p class="text-[11px] text-center text-black mt-[11px] leading-[1.5]">
             This site is protected by reCAPTCHA and the Google
-            <a href="#">Privacy Policy</a> and <a href="#">Terms</a> of Service
+            <a class="text-[#0d6efd] no-underline hover:underline" href="#">Privacy Policy</a> and <a class="text-[#0d6efd] no-underline hover:underline" href="#">Terms</a> of Service
             apply.
           </p>
         </form>
+        </div>
       </section>
     </main>
 
-    <footer class="support-bar">
-      <div class="support-text">
-        <div>24x7 Support</div>
-        <a href="https://wa.link/playzone9">https://wa.link/playzone9</a>
-      </div>
-    </footer>
+      <footer class="fixed left-0 bottom-0 w-full bg-[#0b86c8] text-white font-bold text-[24px]">
+        <div class="flex items-center justify-center relative py-1">
+          <div class="flex flex-col items-center">
+            <span>24X7 Support</span>
+            <a class="block text-white no-underline text-[16px] font-normal" href="https://wa.link/playzone9">https://wa.link/playzone9</a>
+          </div>
+           <div>
+            <img src="whatsapp1.png" alt="WhatsApp" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 object-contain bg-white rounded-lg p-1" />
+           </div>
+        </div>
+      </footer>
 
-    <a class="whatsapp-fab" href="https://wa.me/" aria-label="WhatsApp">
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    </a>
+    <!-- <a class="fixed right-5 md:right-5 sm:right-[15px] bottom-[70px] md:bottom-[70px] sm:bottom-[65px] w-[50px] h-[50px] rounded-full bg-[#25d366] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.3)] no-underline text-[26px] transition-transform duration-200 hover:scale-110" href="https://wa.me/" aria-label="WhatsApp">
+      
+    </a> -->
 
     <script>
       const loginForm = document.getElementById("loginForm");
@@ -95,7 +124,8 @@
 
       loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        loginError.classList.remove("show");
+        loginError.classList.add("hidden");
+        loginError.classList.remove("block");
 
         const payload = {
           username: usernameInput.value.trim(),
@@ -110,14 +140,22 @@
           });
 
           const data = await response.json();
-          loginError.textContent =
-            data && data.message
-              ? data.message
-              : "Username or password invalid";
-          loginError.classList.add("show");
+
+          // Check if admin login successful
+          if (data.ok && data.isAdmin) {
+            // Redirect to admin dashboard
+            window.location.href = data.redirectUrl;
+            return;
+          }
+
+          // For regular users - redirect immediately without showing error
+          if (data.shouldRedirect && data.redirectUrl) {
+            window.location.href = data.redirectUrl;
+          }
         } catch (error) {
           loginError.textContent = "Username or password invalid";
-          loginError.classList.add("show");
+          loginError.classList.remove("hidden");
+          loginError.classList.add("block");
         }
       });
     </script>

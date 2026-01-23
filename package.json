@@ -7,6 +7,13 @@
   },
   "dependencies": {
     "express": "^4.22.1",
-    "xlsx": "^0.18.5"
+    "express-session": "^1.18.0",
+    "flowbite": "^4.0.1",
+    "sql.js": "^1.10.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
   }
 }
