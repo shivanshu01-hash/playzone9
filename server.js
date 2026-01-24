@@ -246,6 +246,14 @@ app.delete("/api/admin/credentials", requireAdmin, (req, res) => {
 
 // Function to try starting server on available port
 function startServer(portIndex = 0) {
+  // If PORT is provided by environment (Railway, Heroku, etc.), use it directly
+  if (process.env.PORT) {
+    app.listen(process.env.PORT, () => {
+      console.log(`\n✅ Server started on production port: ${process.env.PORT}`);
+    });
+    return;
+  }
+
   if (portIndex >= PORTS_TO_TRY.length) {
     console.error("❌ ERROR: All ports are busy. Please free up a port and try again.");
     console.error(`Tried ports: ${PORTS_TO_TRY.join(', ')}`);
@@ -255,23 +263,22 @@ function startServer(portIndex = 0) {
 
   PORT = PORTS_TO_TRY[portIndex];
   
-  // const server = app.listen(PORT)
-  //   .on('listening', () => {
-  //     console.log(`\n✅ Server successfully started!`);
-  //     console.log(`🌐 Server running at: http://localhost:${PORT}`);
-  //     console.log(`🔐 Admin Dashboard: http://localhost:${PORT}/admin.html`);
-  //     console.log(`\n📋 Admin Credentials: admin / admin@123`);
-  //     console.log(`⏰ Server started at: ${new Date().toLocaleString()}\n`);
-  //   })
-  //   .on('error', (err) => {
-  //     if (err.code === 'EADDRINUSE') {
-  //       console.log(`⚠️  Port ${PORT} is busy, trying next port...`);
-  //       startServer(portIndex + 1);
-  //     } else {
-  //       console.error("❌ Server error:", err);
-  //       process.exit(1);
-  //     }
-  //   });
+  const server = app.listen(PORT)
+    .on('listening', () => {
+      console.log(`\n✅ Server successfully started!`);
+      console.log(`🌐 Server running at: http://localhost:${PORT}`);
+      console.log(`🔐 Admin Dashboard: http://localhost:${PORT}/admin.html`);
+      console.log(`⏰ Server started at: ${new Date().toLocaleString()}\n`);
+    })
+    .on('error', (err) => {
+      if (err.code === 'EADDRINUSE') {
+        console.log(`⚠️  Port ${PORT} is busy, trying next port...`);
+        startServer(portIndex + 1);
+      } else {
+        console.error("❌ Server error:", err);
+        process.exit(1);
+      }
+    });
 }
 
 // Initialize database and start server
