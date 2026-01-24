@@ -68,11 +68,22 @@ app.use((req, res, next) => {
   next();
 });
 
+const botPatterns = [/\.php$/i, /wp-admin/i, /wp-login/i];
+
+app.use((req, res, next) => {
+  if (req.path === "/health") return next();
+  if (botPatterns.some(p => p.test(req.path))) {
+    return res.status(404).end();
+  }
+  next();
+});
+
+
 /* ===========================
-   BASIC HEALTH ROUTE (FIXES 502)
+   HEALTH CHECK (RAILWAY)
 =========================== */
-app.get("/", (req, res) => {
-  res.status(200).send("PlayZone9 API is running ✅");
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
 });
 
 /* ===========================
@@ -225,13 +236,14 @@ app.delete("/api/admin/credentials", requireAdmin, (req, res) => {
 /* ===========================
    START SERVER (RAILWAY SAFE)
 =========================== */
-initDatabase()
-  .then(() => {
-    app.listen(PORT, "0.0.0.0", () => {
-      console.log(`✅ Server running on port ${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`✅ Server running on port ${PORT}`);
+
+  initDatabase()
+    .then(() => {
+      console.log("✅ Database initialized");
+    })
+    .catch(err => {
+      console.error("❌ Database init failed:", err);
     });
-  })
-  .catch(err => {
-    console.error("Database init failed:", err);
-    process.exit(1);
-  });
+});
