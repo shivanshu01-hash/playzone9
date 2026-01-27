@@ -30,6 +30,12 @@ app.use((req, res, next) => {
    2. MIDDLEWARE
 =========================== */
 app.set("trust proxy", 1);
+app.use((req, res, next) => {
+  if (req.headers.host === "www.playzone9.site") {
+    return res.redirect(301, "https://playzone9.site" + req.originalUrl);
+  }
+  next();
+});
 app.use(express.json());
 app.use(
   session({
