@@ -6,7 +6,8 @@ const session = require("express-session");
 
 const app = express();
 // Railway standard: prioritize process.env.PORT
-const PORT =  3000;
+// const PORT =  3000;
+const PORT = process.env.PORT;
 const DB_FILE = path.join(__dirname, "credentials.db");
 
 // Set production environment to reduce logs/warnings
