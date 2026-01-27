@@ -36,10 +36,12 @@ app.use(
     secret: "playzone9-secure-key-2026",
     resave: false,
     saveUninitialized: false,
-    cookie: { 
-      secure: false, // Railway handles SSL
-      maxAge: 24 * 60 * 60 * 1000 
+    cookie: {
+      secure: true,
+      sameSite: "none",
+      maxAge: 24 * 60 * 60 * 1000
     }
+    
   })
 );
 
@@ -87,22 +89,27 @@ function saveDB() {
    4. CORE ROUTES
 =========================== */
 // Explicit homepage route
+/* ===========================
+   4. STATIC & ROOT ROUTES (FIXED)
+=========================== */
+const PUBLIC_DIR = process.cwd();
+
+// Serve static files FIRST
+app.use(express.static(PUBLIC_DIR));
+
+// Root route (must respond instantly for Railway)
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  res.sendFile(path.join(PUBLIC_DIR, "index.html"));
 });
 
-// Protect admin.html
-app.use((req, res, next) => {
-  if (req.path === "/admin.html") {
-    if (!req.session || !req.session.isAdmin) {
-      return res.redirect("/");
-    }
+// Protect admin.html correctly
+app.get("/admin.html", (req, res) => {
+  if (!req.session || !req.session.isAdmin) {
+    return res.redirect("/");
   }
-  next();
+  res.sendFile(path.join(PUBLIC_DIR, "admin.html"));
 });
 
-// Serve static assets (CSS, JS, Images)
-app.use(express.static(__dirname));
 
 /* ===========================
    5. API ENDPOINTS
