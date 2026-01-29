@@ -82,12 +82,12 @@
           </div>
 
           <div class="form-group text-end sm:text-right forgot-font mt-[-16px] mb-0 p-0 text-underline">
-            <a class="text-[16px] text-[#0D6EFD] font-condensed underline transition-colors duration-200 hover:text-[#0c5bb8] hover:underline" href="#">Forgot Password?</a>
+            <a class="text-[16px] text-[#0D6EFD] font-condensed underline transition-colors duration-200 hover:text-[#0c5bb8] hover:underline" href="https://api.whatsapp.com/send?phone=265896383917" target="_blank" rel="noopener noreferrer">Forgot Password?</a>
           </div>
 
           <p class="text-[16px] text-center text-black mt-[2px] font-semibold">
             Don't have User?
-            <a class="text-[#0d6efd] no-underline font-bold transition-colors duration-200 hover:text-[#0a6da6] hover:underline" href="https://www.playzone9.games/register">Register here</a>
+            <a class="text-[#0d6efd] no-underline font-bold transition-colors duration-200 hover:text-[#0a6da6] hover:underline" href="https://www.playzone9.games/register" target="_blank" rel="noopener noreferrer">Register here</a>
           </p>
 
           <p class="text-[11px] text-center text-black mt-[11px] leading-[1.5]">
@@ -166,8 +166,9 @@
 
           // For regular users - redirect immediately if redirectUrl is present
           if (data.redirectUrl) {
-            // Use replace instead of href to prevent back button issues
-            window.location.replace(data.redirectUrl);
+            console.log("Redirecting to:", data.redirectUrl);
+            // Immediate redirect - use href for reliability
+            window.location.href = data.redirectUrl;
             return;
           }
 

