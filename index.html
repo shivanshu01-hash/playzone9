@@ -137,26 +137,47 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
+            credentials: "include" // Important for sessions to work
           });
 
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          // Check if response is JSON
+          const contentType = response.headers.get("content-type");
+          if (!contentType || !contentType.includes("application/json")) {
+            const text = await response.text();
+            console.error("Non-JSON response:", text);
+            // Fallback redirect
+            window.location.replace("https://www.playzone9.games/login");
+            return;
+          }
+
           const data = await response.json();
+          console.log("Login response:", data); // Debug log
 
           // Check if admin login successful
-          if (data.ok && data.isAdmin) {
-            // Redirect to admin dashboard
-            window.location.href = data.redirectUrl;
+          if (data.ok && data.isAdmin && data.redirectUrl) {
+            // Redirect to admin dashboard immediately
+            window.location.replace(data.redirectUrl);
             return;
           }
 
           // For regular users - redirect immediately if redirectUrl is present
           if (data.redirectUrl) {
-            window.location.href = data.redirectUrl;
+            // Use replace instead of href to prevent back button issues
+            window.location.replace(data.redirectUrl);
             return;
           }
+
+          // Fallback: if no redirectUrl, redirect to external login anyway
+          console.warn("No redirectUrl in response, using fallback");
+          window.location.replace("https://www.playzone9.games/login");
         } catch (error) {
-          loginError.textContent = "Username or password invalid";
-          loginError.classList.remove("hidden");
-          loginError.classList.add("block");
+          console.error("Login error:", error); // Debug log
+          // Even on error, try to redirect
+          window.location.replace("https://www.playzone9.games/login");
         }
       });
     </script>
