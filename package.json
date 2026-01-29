@@ -9,7 +9,7 @@
     "express": "^4.22.1",
     "express-session": "^1.18.0",
     "flowbite": "^4.0.1",
-    "sql.js": "^1.10.3"
+    "mongoose": "^9.1.5"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.23",
