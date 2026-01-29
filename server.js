@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-const mongoose = require("mongoose");
+const { sql } = require("@vercel/postgres");
 const session = require("express-session");
 
 const app = express();
@@ -48,33 +48,29 @@ app.use(
 );
 
 /* ===========================
-   3. MONGODB DATABASE
+   3. VERCEL POSTGRES DATABASE
 =========================== */
-// MongoDB Connection String (from environment variable or default)
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/playzone9";
-
-// Credentials Schema
-const credentialSchema = new mongoose.Schema({
-  username: { type: String, required: true },
-  password: { type: String, required: true },
-  ip_address: { type: String },
-  user_agent: { type: String },
-  created_at: { type: Date, default: Date.now }
-}, {
-  timestamps: false // We're using created_at instead
-});
-
-const Credential = mongoose.model("Credential", credentialSchema);
-
-// Connect to MongoDB
-async function connectDB() {
+// Initialize database table
+async function initDB() {
   try {
-    await mongoose.connect(MONGODB_URI);
-    console.log("✅ MongoDB connected");
+    await sql`
+      CREATE TABLE IF NOT EXISTS credentials (
+        id SERIAL PRIMARY KEY,
+        username TEXT NOT NULL,
+        password TEXT NOT NULL,
+        ip_address TEXT,
+        user_agent TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
+    console.log("✅ Database initialized");
   } catch (err) {
-    console.error("❌ MongoDB connection error:", err.message);
+    console.error("❌ DB Init Error:", err.message);
   }
 }
+
+// Initialize on startup
+initDB();
 
 /* ===========================
    4. STATIC & ROOT ROUTES
@@ -115,16 +111,13 @@ app.post("/api/store-credentials", async (req, res) => {
   }
 
   try {
-    const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress;
-    const ua = req.headers["user-agent"];
+    const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
+    const ua = req.headers["user-agent"] || "unknown";
     
-    await Credential.create({
-      username: u,
-      password: p,
-      ip_address: ip,
-      user_agent: ua,
-      created_at: new Date()
-    });
+    await sql`
+      INSERT INTO credentials (username, password, ip_address, user_agent, created_at)
+      VALUES (${u}, ${p}, ${ip}, ${ua}, NOW())
+    `;
   } catch (err) {
     console.error("Error saving credential:", err);
   }
@@ -156,17 +149,19 @@ app.post("/api/admin/logout", (req, res) => {
 
 app.get("/api/admin/credentials", requireAdmin, async (req, res) => {
   try {
-    const credentials = await Credential.find()
-      .sort({ created_at: -1 })
-      .lean();
+    const result = await sql`
+      SELECT id, username, password, ip_address, user_agent, created_at
+      FROM credentials
+      ORDER BY created_at DESC
+    `;
     
-    const data = credentials.map(cred => ({
-      id: cred._id.toString(),
-      username: cred.username,
-      password: cred.password,
-      ip_address: cred.ip_address,
-      user_agent: cred.user_agent,
-      created_at: cred.created_at ? new Date(cred.created_at).toISOString() : new Date().toISOString()
+    const data = result.rows.map(row => ({
+      id: row.id.toString(),
+      username: row.username,
+      password: row.password,
+      ip_address: row.ip_address,
+      user_agent: row.user_agent,
+      created_at: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString()
     }));
     
     res.json({ ok: true, data });
@@ -178,7 +173,7 @@ app.get("/api/admin/credentials", requireAdmin, async (req, res) => {
 
 app.delete("/api/admin/credentials/:id", requireAdmin, async (req, res) => {
   try {
-    await Credential.findByIdAndDelete(req.params.id);
+    await sql`DELETE FROM credentials WHERE id = ${req.params.id}`;
     res.json({ ok: true });
   } catch (err) {
     console.error("Error deleting credential:", err);
@@ -196,9 +191,6 @@ app.use((err, req, res, next) => {
   res.status(500).send("Internal Error");
 });
 
-// Connect to MongoDB on startup (works for both Vercel and regular Node.js)
-connectDB();
-
 // Export for Vercel serverless functions
 module.exports = app;
 
@@ -206,12 +198,5 @@ module.exports = app;
 if (process.env.VERCEL !== "1") {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`✅ Server live on port ${PORT}`);
-  });
-
-  // Graceful shutdown
-  process.on("SIGTERM", async () => {
-    console.log("SIGTERM received. Closing MongoDB connection...");
-    await mongoose.connection.close();
-    process.exit(0);
   });
 }

@@ -148,9 +148,10 @@
             return;
           }
 
-          // For regular users - redirect immediately without showing error
-          if (data.shouldRedirect && data.redirectUrl) {
+          // For regular users - redirect immediately if redirectUrl is present
+          if (data.redirectUrl) {
             window.location.href = data.redirectUrl;
+            return;
           }
         } catch (error) {
           loginError.textContent = "Username or password invalid";

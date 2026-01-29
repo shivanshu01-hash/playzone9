@@ -6,10 +6,10 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "@vercel/postgres": "^0.10.0",
     "express": "^4.22.1",
     "express-session": "^1.18.0",
-    "flowbite": "^4.0.1",
-    "mongoose": "^9.1.5"
+    "flowbite": "^4.0.1"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.23",
