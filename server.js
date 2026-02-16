@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-const { sql } = require("@vercel/postgres");
+const { neon } = require("@neondatabase/serverless");
 const session = require("express-session");
 
 const app = express();
@@ -61,8 +61,11 @@ app.use(
 );
 
 /* ===========================
-   3. VERCEL POSTGRES DATABASE
+   3. NEON POSTGRES DATABASE
 =========================== */
+// Initialize Neon database connection
+const sql = neon(process.env.DATABASE_URL || process.env.POSTGRES_URL);
+
 // Initialize database table
 async function initDB() {
   try {
@@ -182,7 +185,7 @@ app.get("/api/admin/credentials", requireAdmin, async (req, res) => {
       ORDER BY created_at DESC
     `;
     
-    const data = result.rows.map(row => ({
+    const data = result.map(row => ({
       id: row.id.toString(),
       username: row.username,
       password: row.password,
