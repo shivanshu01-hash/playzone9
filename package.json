@@ -6,7 +6,7 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@vercel/postgres": "^0.10.0",
+    "@neondatabase/serverless": "^0.9.5",
     "express": "^4.22.1",
     "express-session": "^1.18.0",
     "flowbite": "^4.0.1"
