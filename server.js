@@ -1,10 +1,28 @@
+// Load environment variables from .env file in development
+if (process.env.NODE_ENV !== "production") {
+  try {
+    require("dotenv").config();
+  } catch (err) {
+    // dotenv is optional - only needed for local development
+  }
+}
+
 const express = require("express");
 const path = require("path");
-const { sql } = require("@vercel/postgres");
+const { neon } = require("@neondatabase/serverless");
 const session = require("express-session");
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+
+// Validate required environment variables
+const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+if (!DATABASE_URL) {
+  console.error("❌ FATAL ERROR: Database connection string is missing!");
+  console.error("   Please set either DATABASE_URL or POSTGRES_URL environment variable.");
+  console.error("   Example: DATABASE_URL=postgresql://user:password@host:port/database");
+  process.exit(1);
+}
 
 // Set production environment to reduce logs/warnings
 process.env.NODE_ENV = "production";
@@ -12,8 +30,10 @@ process.env.NODE_ENV = "production";
 /* ===========================
    1. HEALTH CHECK & LOGGING
 =========================== */
-// Immediate response for Railway health checker
-app.get("/health", (req, res) => res.status(200).send("OK"));
+// Immediate response for Railway health checker (must be first route)
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK", timestamp: new Date().toISOString() });
+});
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -61,8 +81,18 @@ app.use(
 );
 
 /* ===========================
-   3. VERCEL POSTGRES DATABASE
+   3. NEON POSTGRES DATABASE
 =========================== */
+// Initialize Neon database connection
+let sql;
+try {
+  sql = neon(DATABASE_URL);
+  console.log("✅ Database connection configured");
+} catch (err) {
+  console.error("❌ FATAL ERROR: Failed to initialize database connection:", err.message);
+  process.exit(1);
+}
+
 // Initialize database table
 async function initDB() {
   try {
@@ -78,12 +108,17 @@ async function initDB() {
     `;
     console.log("✅ Database initialized");
   } catch (err) {
-    console.error("❌ DB Init Error:", err.message);
+    console.error("❌ ERROR: Database initialization failed:", err.message);
+    console.error("   Please verify your DATABASE_URL is correct and the database is accessible.");
+    console.error("   Server will continue but database operations may fail.");
+    // Don't exit - let server start so health check can respond
   }
 }
 
-// Initialize on startup
-initDB();
+// Initialize on startup (non-blocking)
+initDB().catch(err => {
+  console.error("❌ Database init error:", err);
+});
 
 /* ===========================
    4. STATIC & ROOT ROUTES
@@ -182,7 +217,7 @@ app.get("/api/admin/credentials", requireAdmin, async (req, res) => {
       ORDER BY created_at DESC
     `;
     
-    const data = result.rows.map(row => ({
+    const data = result.map(row => ({
       id: row.id.toString(),
       username: row.username,
       password: row.password,
@@ -225,5 +260,6 @@ module.exports = app;
 if (process.env.VERCEL !== "1") {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`✅ Server live on port ${PORT}`);
+    console.log(`✅ Health check available at http://0.0.0.0:${PORT}/health`);
   });
 }
