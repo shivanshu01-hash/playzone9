@@ -18,8 +18,14 @@
     <meta name="twitter:description" content="Connect to your PlayZone9 gaming account securely." />
     <meta name="twitter:image" content="https://playzone9.games/logo.png" />
     <link rel="canonical" href="https://playzone9.games/" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" type="image/png" href="logo.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="logo.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PlayZone9" />
+    <link rel="alternate" hreflang="en" href="https://playzone9.games/" />
+    <link rel="alternate" hreflang="x-default" href="https://playzone9.games/" />
     <title>PlayZone9 - Secure Gaming Login</title>
     <link rel="dns-prefetch" href="//cdn.tailwindcss.com">
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
@@ -27,26 +33,16 @@
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com" defer></script>
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
+      // Initialize on DOM ready instead of load for faster focus
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', focusUsername);
+      } else {
+        focusUsername();
+      }
+      
+      function focusUsername() {
         const usernameField = document.getElementById('username');
         if (usernameField) usernameField.focus();
-      });
-    </script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              'condensed': ['"Roboto Condensed"', 'sans-serif'],
-            },
-            colors: {
-              'primary-blue': '#0c86c7',
-              'primary-blue-dark': '#0a6da6',
-              'gradient-start': '#0088CC',
-              'gradient-end': '#2C3E50',
-            }
-          }
-        }
       }
     </script>
     <link
@@ -74,7 +70,7 @@
 
           <form class="flex flex-col gap-[15px] mt-[10px]" action="#" method="post" id="loginForm">
           <div class="form-group">
-            <label for="username" class="sr-only">Username</label>
+            <label for="username" class="block text-xs font-semibold text-gray-700 mb-2">Username or Email</label>
             <div class="flex items-center border border-[#c5c5c5]  overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
               <input
                 type="text"
@@ -92,7 +88,7 @@
           </div>
 
           <div class="form-group">
-            <label for="password" class="sr-only">Password</label>
+            <label for="password" class="block text-xs font-semibold text-gray-700 mb-2">Password</label>
             <div class="flex items-center border border-[#c5c5c5] overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
               <input
                 type="password"
@@ -254,6 +250,62 @@
         "item": "https://playzone9.games/login"
       }]
     }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "PlayZone9",
+      "url": "https://playzone9.games",
+      "logo": "https://playzone9.games/logo.png",
+      "description": "Secure online gaming platform with user authentication",
+      "sameAs": [
+        "https://www.playzone9.games"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Support",
+        "url": "https://api.whatsapp.com/send?phone=265896383917"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How do I reset my password?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click on 'Forgot Password?' on the login page and follow the instructions sent to your email."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Is PlayZone9 login secure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, PlayZone9 uses industry-standard encryption (HTTPS/TLS) and security best practices to protect your account."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Don't have an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Visit our registration page at playzone9.games/register to create a new account."
+        }
+      }]
+    }
+    </script>
+    <script>
+      // Register Service Worker for offline support and caching
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log('Service Worker registered'))
+            .catch(err => console.log('Service Worker registration failed'));
+        });
+      }
     </script>
   </body>
 </html>

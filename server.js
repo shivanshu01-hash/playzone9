@@ -158,8 +158,18 @@ app.use(express.static(PUBLIC_DIR, {
     if (path.endsWith('robots.txt') || path.endsWith('sitemap.xml')) {
       res.set('Cache-Control', 'public, max-age=86400');
     }
+    // Cache service worker with shorter TTL (allows updates)
+    if (path.endsWith('service-worker.js')) {
+      res.set('Cache-Control', 'public, max-age=3600');
+      res.type('application/javascript');
+    }
+    // Cache manifest with long TTL
+    if (path.endsWith('site.webmanifest')) {
+      res.set('Cache-Control', 'public, max-age=31536000');
+      res.type('application/manifest+json');
+    }
     // Cache assets for 1 year
-    if (/\.(js|css|woff2?|ttf|eot)$/.test(path)) {
+    if (/\.(js|css|woff2?|ttf|eot|png|jpg|gif|svg)$/.test(path)) {
       res.set('Cache-Control', 'public, max-age=31536000, immutable');
     }
   }
