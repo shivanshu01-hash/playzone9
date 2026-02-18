@@ -2,9 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PlayZone9 - Login</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="description" content="PlayZone9 - Secure login portal for online gaming credentials and account management." />
+    <meta name="keywords" content="PlayZone9, gaming, login, secure authentication" />
+    <meta name="author" content="PlayZone9" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0088CC" />
+    <meta property="og:title" content="PlayZone9 - Secure Gaming Login" />
+    <meta property="og:description" content="Connect to your PlayZone9 gaming account with our secure login system." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://playzone9.games/" />
+    <meta property="og:image" content="https://playzone9.games/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PlayZone9 - Secure Gaming Login" />
+    <meta name="twitter:description" content="Connect to your PlayZone9 gaming account securely." />
+    <meta name="twitter:image" content="https://playzone9.games/logo.png" />
+    <link rel="canonical" href="https://playzone9.games/" />
+    <link rel="icon" type="image/png" href="logo.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <title>PlayZone9 - Secure Gaming Login</title>
+    <link rel="dns-prefetch" href="//cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const usernameField = document.getElementById('username');
+        if (usernameField) usernameField.focus();
+      });
+    </script>
     <script>
       tailwind.config = {
         theme: {
@@ -33,67 +60,76 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="box-border m-0 font-condensed text-[#0b4e7a] bg-gradient-to-b from-[#0088CC] to-[#2C3E50]">
+    <a href="#login-form" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-black focus:text-white focus:p-2 focus:z-50">Skip to login form</a>
     <main class="login-page login-wrapper h-screen w-full flex flex-col justify-center items-center pb-[50px]">
       <section class="login-box w-[350px] max-w-[90%] text-center m-0" aria-label="Login">
-        <img src="logo.png" alt="PlayZone9" class="max-h-[140px] max-w-full h-auto block mx-auto" />
+        <img src="logo.png" alt="PlayZone9 - Gaming Platform" class="max-h-[140px] max-w-full h-auto block mx-auto" loading="eager" width="140" height="140" decoding="async" />
+        <h1 class="text-3xl font-bold text-white mt-4 mb-4">PlayZone9</h1>
 
         <div class="login-form p-5 rounded-[4px] bg-white shadow-[0_0_5px_#fff] mt-0">
-          <h4 class="login-title text-center font-bold tracking-[1px] text-[#0088CC] text-[22px] mb-[10px] flex items-center justify-center gap-1 uppercase">
+          <h2 class="login-title text-center font-bold tracking-[1px] text-[#0088CC] text-[22px] mb-[10px] flex items-center justify-center gap-1 uppercase">
             <span>LOGIN</span>
-            <i class="fas fa-hand-point-down text-[24px] text-[#0088CC]"></i>
-          </h4>
+            <i class="fas fa-hand-point-down text-[24px] text-[#0088CC]" aria-hidden="true"></i>
+          </h2>
 
           <form class="flex flex-col gap-[15px] mt-[10px]" action="#" method="post" id="loginForm">
-          <div class="flex items-center border border-[#c5c5c5]  overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
-            <input
-              type="text"
-              placeholder="Username"
-              aria-label="Username"
-              id="username"
-              class="form-control border-0 flex-1 h-full text-[15px] text-[#333333] outline-none bg-white p-[5px] placeholder:text-[#9a9a9a] placeholder:font-normal"
-              required
-            />
-            <span class="input-group-text w-[45px] h-full bg-[#E9ECEF] border-l-0 flex items-center justify-center text-black text-[17px] m-0 ml-[-1px] py-[6px] px-3">
-              <i class="fa-solid fa-user" aria-hidden="true"></i>
-            </span>
+          <div class="form-group">
+            <label for="username" class="sr-only">Username</label>
+            <div class="flex items-center border border-[#c5c5c5]  overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
+              <input
+                type="text"
+                placeholder="Username"
+                aria-label="Username"
+                aria-required="true"
+                id="username"
+                class="form-control border-0 flex-1 h-full text-[15px] text-[#333333] outline-none bg-white p-[5px] placeholder:text-[#9a9a9a] placeholder:font-normal"
+                required
+              />
+              <span class="input-group-text w-[45px] h-full bg-[#E9ECEF] border-l-0 flex items-center justify-center text-black text-[17px] m-0 ml-[-1px] py-[6px] px-3" aria-hidden="true">
+                <i class="fa-solid fa-user"></i>
+              </span>
+            </div>
           </div>
 
-          <div class="flex items-center border border-[#c5c5c5] overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
-            <input
-              type="password"
-              placeholder="Password"
-              aria-label="Password"
-              id="password"
-              class="form-control border-0 flex-1 h-full text-[15px] text-[#333333] outline-none bg-white p-[5px] placeholder:text-[#9a9a9a] placeholder:font-normal"
-              required
-            />
-            <span class="input-group-text w-[45px] h-full bg-[#E9ECEF] border-l-0 flex items-center justify-center text-black text-[17px] m-0 ml-[-1px] py-[6px] px-3">
-              <i class="fa-solid fa-key" aria-hidden="true"></i>
-            </span>
+          <div class="form-group">
+            <label for="password" class="sr-only">Password</label>
+            <div class="flex items-center border border-[#c5c5c5] overflow-hidden h-[45px] bg-[#fafafa] transition-all duration-200 focus-within:border-[#0c86c7] focus-within:bg-white">
+              <input
+                type="password"
+                placeholder="Password"
+                aria-label="Password"
+                aria-required="true"
+                id="password"
+                class="form-control border-0 flex-1 h-full text-[15px] text-[#333333] outline-none bg-white p-[5px] placeholder:text-[#9a9a9a] placeholder:font-normal"
+                required
+              />
+              <span class="input-group-text w-[45px] h-full bg-[#E9ECEF] border-l-0 flex items-center justify-center text-black text-[17px] m-0 ml-[-1px] py-[6px] px-3" aria-hidden="true">
+                <i class="fa-solid fa-key"></i>
+              </span>
+            </div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block mt-[10px] mb-0 h-[45px] w-full sm:w-auto sm:min-w-[214px] border-0 rounded-none bg-[#0088CC] text-white text-[16px] font-condensed font-semibold flex items-center justify-between py-[1px] px-1 cursor-pointer transition-all duration-500 capitalize shadow-[0_2px_4px_rgba(0,0,0,0.1)] hover:bg-[#0a6da6]">
+          <button type="submit" class="btn btn-primary btn-block mt-[10px] mb-0 h-[45px] w-full sm:w-auto sm:min-w-[214px] border-0 rounded-none bg-[#0088CC] text-white text-[16px] font-condensed font-semibold flex items-center justify-between py-[1px] px-1 cursor-pointer transition-all duration-500 capitalize shadow-[0_2px_4px_rgba(0,0,0,0.1)] hover:bg-[#0a6da6] focus:outline-none focus:ring-4 focus:ring-blue-300">
             <span class="flex-1 text-center">Login</span>
             <i class="fas fa-sign-in-alt float-end mt-1 text-[18px] ml-auto" aria-hidden="true"></i>
           </button>
 
-          <div class="hidden text-[12px] text-[#d11a1a] text-center mt-[2px]" id="loginError" role="alert">
+          <div class="hidden text-[12px] text-[#d11a1a] text-center mt-[2px]" id="loginError" role="alert" aria-live="polite">
             Username or password invalid
           </div>
 
           <div class="form-group text-end sm:text-right forgot-font mt-[-16px] mb-0 p-0 text-underline">
-            <a class="text-[16px] text-[#0D6EFD] font-condensed underline transition-colors duration-200 hover:text-[#0c5bb8] hover:underline" href="https://api.whatsapp.com/send?phone=265896383917" target="_blank" rel="noopener noreferrer">Forgot Password?</a>
+            <a class="text-[16px] text-[#0D6EFD] font-condensed underline transition-colors duration-200 hover:text-[#0c5bb8] hover:underline focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" href="https://api.whatsapp.com/send?phone=265896383917" target="_blank" rel="noopener noreferrer">Forgot Password?</a>
           </div>
 
           <p class="text-[16px] text-center text-black mt-[2px] font-semibold">
             Don't have User?
-            <a class="text-[#0d6efd] no-underline font-bold transition-colors duration-200 hover:text-[#0a6da6] hover:underline" href="https://www.playzone9.games/register" target="_blank" rel="noopener noreferrer">Register here</a>
+            <a class="text-[#0d6efd] no-underline font-bold transition-colors duration-200 hover:text-[#0a6da6] hover:underline focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" href="https://www.playzone9.games/register" target="_blank" rel="noopener noreferrer">Register here</a>
           </p>
 
           <p class="text-[11px] text-center text-black mt-[11px] leading-[1.5]">
             This site is protected by reCAPTCHA and the Google
-            <a class="text-[#0d6efd] no-underline hover:underline" href="#">Privacy Policy</a> and <a class="text-[#0d6efd] no-underline hover:underline" href="#">Terms</a> of Service
-            apply.
+            <a class="text-[#0d6efd] no-underline hover:underline focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a class="text-[#0d6efd] no-underline hover:underline focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.
           </p>
         </form>
         </div>
@@ -181,6 +217,43 @@
           window.location.replace("https://www.playzone9.games/login");
         }
       });
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PlayZone9",
+      "description": "Secure gaming login platform for PlayZone9 users",
+      "url": "https://playzone9.games",
+      "applicationCategory": "GameApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "PlayZone9",
+        "url": "https://playzone9.games"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://playzone9.games"
+      }, {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Login",
+        "item": "https://playzone9.games/login"
+      }]
+    }
     </script>
   </body>
 </html>

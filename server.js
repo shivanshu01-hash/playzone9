@@ -81,7 +81,30 @@ app.use(
 );
 
 /* ===========================
-   3. NEON POSTGRES DATABASE
+   3a. SECURITY & PERFORMANCE HEADERS
+=========================== */
+// Add comprehensive security headers
+app.use((req, res, next) => {
+  // Security headers
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-XSS-Protection", "1; mode=block");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "geolocation=(), microphone=(), camera=()");
+  
+  // Performance headers
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.setHeader("Vary", "Accept-Encoding");
+  
+  // CSP
+  res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' cdn.tailwindcss.com cdnjs.cloudflare.com cdn.jsdelivr.net fonts.googleapis.com; style-src 'self' 'unsafe-inline' cdn.tailwindcss.com cdnjs.cloudflare.com cdn.jsdelivr.net fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' fonts.gstatic.com; connect-src 'self'");
+  
+  next();
+});
+
+/* ===========================
+   3b. NEON POSTGRES DATABASE
+=========================== */
 =========================== */
 // Initialize Neon database connection
 let sql;
@@ -129,8 +152,29 @@ const PUBLIC_DIR = process.cwd();
 app.use(express.static(PUBLIC_DIR, {
   maxAge: '1d',
   etag: true,
-  lastModified: true
+  lastModified: true,
+  setHeaders: (res, path) => {
+    // Cache robots.txt and sitemap.xml longer
+    if (path.endsWith('robots.txt') || path.endsWith('sitemap.xml')) {
+      res.set('Cache-Control', 'public, max-age=86400');
+    }
+    // Cache assets for 1 year
+    if (/\.(js|css|woff2?|ttf|eot)$/.test(path)) {
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+  }
 }));
+
+// Explicit routes for SEO files
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain");
+  res.sendFile(path.join(PUBLIC_DIR, "robots.txt"));
+});
+
+app.get("/sitemap.xml", (req, res) => {
+  res.type("application/xml");
+  res.sendFile(path.join(PUBLIC_DIR, "sitemap.xml"));
+});
 
 // Root route (must respond instantly for Railway)
 app.get("/", (req, res) => {

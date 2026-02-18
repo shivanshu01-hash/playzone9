@@ -1,0 +1,21 @@
+# PlayZone9 Robots.txt
+# Allow search engines to crawl public pages
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /health
+
+# Specific search engine rules
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# XML Sitemap location
+Sitemap: https://playzone9.games/sitemap.xml
+
+# Crawl delay to avoid overloading the server
+Crawl-delay: 1
