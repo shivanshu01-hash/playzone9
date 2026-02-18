@@ -35,8 +35,8 @@
     <link rel="dns-prefetch" href="//cdn.tailwindcss.com">
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com" defer></script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <script src="https://cdn.tailwindcss.com" async></script>
     <script>
       // Initialize on DOM ready instead of load for faster focus
       if (document.readyState === 'loading') {
@@ -53,19 +53,21 @@
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      crossorigin="anonymous"
+      cross origin="anonymous"
       referrerpolicy="no-referrer"
+      media="print"
+      onload="this.media='all'"
     />
     <link rel="preload" as="font" href="https://fonts.gstatic.com/s/robotocondensed/v27/Zkkf-xNJrc8TPSL32bOoKX5SDBTI4Ub6.woff2" crossorigin type="font/woff2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   </head>
   <body class="box-border m-0 font-condensed text-gray-800 bg-gradient-to-b from-[#0088CC] to-[#2C3E50]">
     <a href="#login-form" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-black focus:text-white focus:p-2 focus:z-50">Skip to login form</a>
     <main class="login-page login-wrapper h-screen w-full flex flex-col justify-center items-center pb-[50px]">
       <section class="login-box w-[350px] max-w-[90%] text-center m-0" aria-label="Login">
-        <img src="logo.png" alt="PlayZone9 - Gaming Platform" class="max-h-[140px] max-w-full h-auto block mx-auto" loading="eager" width="140" height="140" decoding="async" />
+        <img src="logo.png" alt="PlayZone9 - Gaming Platform" class="max-h-[140px] max-w-full h-auto block mx-auto" loading="eager" width="140" height="140" decoding="async" fetchpriority="high" />
         <h1 class="text-3xl font-bold text-white mt-4 mb-4">PlayZone9</h1>
 
         <div class="login-form p-5 rounded-[4px] bg-white shadow-[0_0_5px_#fff] mt-0">
@@ -145,7 +147,7 @@
             <a class="block text-white no-underline text-[16px] font-normal" href="https://wa.link/playzone9">https://wa.link/playzone9</a>
           </div>
            <div>
-            <img src="whatsapp1.png" alt="WhatsApp" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 object-contain bg-white rounded-lg p-1" />
+            <img src="whatsapp1.png" alt="WhatsApp" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 object-contain bg-white rounded-lg p-1" width="40" height="40" loading="lazy" decoding="async" />
            </div>
         </div>
       </footer>

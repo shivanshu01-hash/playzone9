@@ -15,9 +15,13 @@
 
 # Enable Gzip Compression
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
-    AddOutputFilter DEFLATE svg svgz
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/ld+json
+    AddOutputFilter DEFLATE svg svgz woff woff2
     AddEncoding gzip svgz
+    # Set compression level (1-9, with 6 being a good balance)
+    <IfModule mod_deflate.c>
+        DeflateCompressionLevel 6
+    </IfModule>
 </IfModule>
 
 # Enable browser caching
@@ -45,9 +49,13 @@
     ExpiresByType font/opentype "access plus 1 year"
     ExpiresByType application/font-woff "access plus 1 year"
     ExpiresByType application/font-woff2 "access plus 1 year"
+    ExpiresByType application/x-font-woff "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
     
-    # HTML
-    ExpiresByType text/html "access plus 1 day"
+    # HTML & Documents
+    ExpiresByType text/html "access plus 6 hours"
+    ExpiresByType application/json "access plus 1 hour"
 </IfModule>
 
 # Control file access
@@ -56,19 +64,39 @@
         Require all denied
     </IfModule>
 </FilesMatch>
-
-# Disable directory browsing
-Options -Indexes
-
-# Remove ETags (optional for better caching)
+and optimize caching headers
 <IfModule mod_headers.c>
+    # Disable ETags for better caching
     Header unset ETag
     FileETag None
+    
+    # Add cache control headers
+    <FilesMatch "\.(gif|ico|jpe?g|png|svg|webp)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    
+    <FilesMatch "\.(woff|woff2|ttf|otf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+    
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    
+    <FilesMatch "\.(html|htm|txt|xml|json|webmanifest)$">
+        Header set Cache-Control "public, max-age=21600"
+    </FilesMatch>
 </IfModule>
 
 # Security Headers (if mod_headers is enabled)
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header set Content-Security-Policy "default-src 'self' https: 'unsafe-inline' 'unsafe-eval' data:; upgrade-insecure-requests
     Header set X-Frame-Options "DENY"
     Header set X-XSS-Protection "1; mode=block"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
