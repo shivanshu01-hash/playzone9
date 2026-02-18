@@ -202,8 +202,8 @@ After these improvements, expect ratings:
 ## 🚀 7. DEPLOYMENT CHECKLIST
 
 - [ ] Verify all files uploaded to production
-- [ ] Test robots.txt at https://playzone9.games/robots.txt
-- [ ] Test sitemap.xml at https://playzone9.games/sitemap.xml
+- [ ] Test robots.txt at https://playzone9.site/robots.txt
+- [ ] Test sitemap.xml at https://playzone9.site/sitemap.xml
 - [ ] Submit sitemap to Google Search Console
 - [ ] Check HTTPS is enabled
 - [ ] Verify security headers with https://securityheaders.com

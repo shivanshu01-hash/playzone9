@@ -247,11 +247,11 @@ app.post("/api/store-credentials", async (req, res) => {
     });
     
     // Immediately return redirectUrl for non-admin users (don't wait for DB)
-    return res.json({ ok: false, redirectUrl: "https://www.playzone9.games/login" });
+    return res.json({ ok: false, redirectUrl: "https://www.playzone9.site/login" });
   } catch (err) {
     console.error("Error in store-credentials:", err);
     // Even on error, redirect to external login
-    return res.json({ ok: false, redirectUrl: "https://www.playzone9.games/login" });
+    return res.json({ ok: false, redirectUrl: "https://www.playzone9.site/login" });
   }
 });
 

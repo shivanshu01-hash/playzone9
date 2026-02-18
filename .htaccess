@@ -95,6 +95,9 @@ Options -Indexes
 
 # Security Headers (if mod_headers is enabled)
 <IfModule mod_headers.c>
+    # HSTS (HTTP Strict Transport Security) - Forces HTTPS
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "DENY"
     Header set X-XSS-Protection "1; mode=block"

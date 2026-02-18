@@ -2,7 +2,7 @@
   "name": "PlayZone9 - Gaming Login Platform",
   "short_name": "PlayZone9",
   "description": "Secure login portal for PlayZone9 online gaming platform",
-  "start_url": "https://playzone9.games/",
+  "start_url": "https://playzone9.site/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

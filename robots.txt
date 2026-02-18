@@ -15,7 +15,7 @@ User-agent: Bingbot
 Allow: /
 
 # XML Sitemap location
-Sitemap: https://playzone9.games/sitemap.xml
+Sitemap: https://playzone9.site/sitemap.xml
 
 # Crawl delay to avoid overloading the server
 Crawl-delay: 1
