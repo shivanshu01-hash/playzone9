@@ -9,6 +9,7 @@ if (process.env.NODE_ENV !== "production") {
 
 const express = require("express");
 const path = require("path");
+const compression = require("compression");
 const { neon } = require("@neondatabase/serverless");
 const session = require("express-session");
 
@@ -46,6 +47,19 @@ app.use((req, res, next) => {
 /* ===========================
    2. MIDDLEWARE
 =========================== */
+// Enable gzip compression for all responses
+app.use(compression({
+  filter: (req, res) => {
+    // Don't compress responses with this request header
+    if (req.headers['x-no-compression']) {
+      return false;
+    }
+    // Use compression filter function
+    return compression.filter(req, res);
+  },
+  level: 6 // Balance between compression speed and ratio
+}));
+
 app.set("trust proxy", 1);
 app.use((req, res, next) => {
   if (req.headers.host === "www.playzone9.site") {
